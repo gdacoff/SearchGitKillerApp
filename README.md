@@ -10,8 +10,8 @@
   <img src="https://img.shields.io/badge/Python-8A2BE2?style=for-the-badge&logo=python&logoColor=white" /> 
   
   <br><br>
-  <img src="https://img.shields.io/badge/Status-In_Development-yellow?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Source_code-Closed-red?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Status-Completed-success?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Source_Code-Open_Source-brightgreen?style=for-the-badge" alt="Open Source" />
 </div>
 
 ---
