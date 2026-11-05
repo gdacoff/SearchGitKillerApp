@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGK // Quarantine Protocol [ADMIN]</title>
+    <style>
+        :root {
+            --bg-carbon: #07090e;
+            --bg-card: rgba(14, 18, 28, 0.9);
+            --border-dim: rgba(255, 170, 0, 0.25);
+            --border-focus: #ffaa00;
+            --neon-amber: #ffaa00;
+            --neon-amber-glow: rgba(255, 170, 0, 0.4);
+            --neon-red: #ff3366;
+            --neon-green: #00ffaa;
+            --text-pure: #f8fbff;
+            --text-muted: #8496a8;
+            --font-mono: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+            --font-ui: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-carbon);
+            background-image: 
+                linear-gradient(to right, rgba(255, 170, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 170, 0, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: var(--text-pure);
+            font-family: var(--font-ui);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .admin-shell {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 24px;
+            border-bottom: 2px solid var(--border-dim);
+            margin-bottom: 32px;
+        }
+
+        .header-title-block h1 {
+            font-family: var(--font-mono);
+            font-size: 26px;
+            color: var(--neon-amber);
+            text-shadow: 0 0 16px var(--neon-amber-glow);
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .header-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .admin-actions-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .queue-badge {
+            background: rgba(255, 170, 0, 0.15);
+            border: 1px solid var(--border-focus);
+            color: var(--neon-amber);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 6px;
+        }
+
+        .refresh-btn {
+            background: var(--neon-amber);
+            color: #07090e;
+            border: none;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .refresh-btn:hover {
+            background: #fff;
+            box-shadow: 0 0 16px #fff;
+        }
+
+        .quarantine-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .quarantine-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-left: 4px solid var(--neon-amber);
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .quarantine-card.resolving {
+            opacity: 0;
+            transform: scale(0.96);
+            pointer-events: none;
+        }
+
+        .card-meta-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .repo-link {
+            color: var(--neon-amber);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .repo-link:hover {
+            text-decoration: underline;
+        }
+
+        .record-id-badge {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 14px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-group label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .admin-input, .admin-select, .admin-textarea {
+            background: rgba(3, 5, 10, 0.9);
+            border: 1px solid var(--border-dim);
+            color: #fff;
+            font-family: var(--font-ui);
+            font-size: 13px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .admin-input:focus, .admin-select:focus, .admin-textarea:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 10px var(--neon-amber-glow);
+        }
+
+        .actions-line {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .btn-approve {
+            background: rgba(0, 255, 170, 0.12);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 12px;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-approve:hover {
+            background: var(--neon-green);
+            color: #07090e;
+            box-shadow: 0 0 16px var(--neon-green);
+        }
+
+        .btn-reject {
+            background: rgba(255, 51, 102, 0.12);
+            border: 1px solid var(--neon-red);
+            color: var(--neon-red);
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 12px;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-reject:hover {
+            background: var(--neon-red);
+            color: #fff;
+            box-shadow: 0 0 16px var(--neon-red);
+        }
+
+        .empty-placeholder {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-muted);
+            font-size: 15px;
+            font-family: var(--font-mono);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-shell">
+        <header class="admin-header">
+            <div class="header-title-block">
+                <h1>QUARANTINE PROTOCOL // ADMIN GATEWAY</h1>
+                <p class="header-sub">Human-in-the-loop audit enclave for DeepSeek-R1 ingested repositories.</p>
+            </div>
+            <div class="admin-actions-bar">
+                <span class="queue-badge">PENDING: <span id="pending-count">0</span></span>
+                <button id="refreshBtn" class="refresh-btn">REFRESH QUEUE</button>
+            </div>
+        </header>
+
+        <main id="quarantine-container" class="quarantine-list">
+            <div class="empty-placeholder">Quarantine queue is empty. No pending repositories.</div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

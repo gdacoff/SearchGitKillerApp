@@ -1,0 +1,48 @@
+[package]
+name = "search_git_killer"
+version = "0.5.0"
+edition = "2021"
+autobins = false
+
+[dependencies]
+rusqlite = { version = "0.31", features = ["bundled", "blob"] }
+fastembed = { version = "7.1.0", default-features = false, features = ["hf-hub-rustls-tls", "ort-download-binaries-rustls-tls"] }
+ort = { version = "=2.0.0-rc.13", default-features = false, features = ["copy-dylibs", "download-binaries", "tls-rustls"] }
+memmap2 = "0.9"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+tokio = { version = "1.37", features = ["full"] }
+reqwest = { version = "0.12", features = ["json", "rustls-tls", "socks"], default-features = false }
+bytemuck = "1.16"
+anyhow = "1.0"
+thiserror = "1.0"
+dotenvy = "0.15"
+urlencoding = "2.1"
+tauri = { version = "2.0", features = [] }
+
+[build-dependencies]
+tauri-build = { version = "2.0", default-features = false }
+
+[[bin]]
+name = "search_git_killer_cli"
+path = "src/bin/cli.rs"
+
+[[bin]]
+name = "search_git_killer_gui"
+path = "src/bin/gui.rs"
+
+[[bin]]
+name = "harvester"
+path = "src/bin/harvester.rs"
+
+[[bin]]
+name = "fetch_model"
+path = "src/bin/fetch_model.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

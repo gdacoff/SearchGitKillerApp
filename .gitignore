@@ -1,0 +1,20 @@
+/target
+
+# Secrets & Environment
+.env
+*.env
+
+# SQLite databases & journals
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Neural network models, weights & DeepSeek experiments
+models/
+*.gguf
+.fastembed_cache/
+.cache/
+convert_weights.py
+deepseek_judge_config.toml
