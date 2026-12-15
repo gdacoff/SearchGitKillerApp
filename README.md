@@ -50,5 +50,5 @@ For orders, please contact:
 
 ---
 <div align="center">
-  <i>Designed with ❤️ by <b>KillerZero</b></i>
+  <i>Designed with ❤️ by <b>KillerZero_11</b></i>
 </div>
